@@ -1,4 +1,6 @@
 ---
+import { formatDateJST } from '../lib/date';
+
 export interface CardItem {
   id: string;
   title: string;
@@ -25,7 +27,7 @@ const { items, showTags = false, class: className } = Astro.props;
           <h2>{item.title}</h2>
           {item.description && <p>{item.description}</p>}
           <time datetime={item.pubDate.toISOString()}>
-            {item.pubDate.toLocaleDateString('ja-JP')}
+            {formatDateJST(item.pubDate)}
           </time>
           {showTags && item.tags && item.tags.length > 0 && (
             <div class="tags">

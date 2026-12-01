@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import { formatDateJST, getYearMonthJST } from '../lib/date';
 
 const memos = await getCollection('memos', ({ data }) => !data.draft);
 const news = await getCollection('news', ({ data }) => !data.draft);
@@ -15,8 +16,7 @@ type MonthMap = Record<number, Item[]>;
 type YearMap = Record<number, MonthMap>;
 
 const byYear = allItems.reduce<YearMap>((acc, item) => {
-  const year = item.pubDate.getFullYear();
-  const month = item.pubDate.getMonth() + 1;
+  const { year, month } = getYearMonthJST(item.pubDate);
   if (!acc[year]) acc[year] = {};
   if (!acc[year][month]) acc[year][month] = [];
   acc[year][month].push(item);
@@ -47,7 +47,7 @@ const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
                     <span class="badge" data-source={item.source}>{item.source}</span>
                     <a href={item.url}>{item.title}</a>
                     <time datetime={item.pubDate.toISOString()}>
-                      {item.pubDate.toLocaleDateString('ja-JP')}
+                      {formatDateJST(item.pubDate)}
                     </time>
                   </li>
                 ))}

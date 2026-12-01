@@ -1,6 +1,7 @@
 ---
 import playlist from '../data/playlist.json';
 import SearchPalette from '../components/SearchPalette.astro';
+import { getYearMonthJST } from '../lib/date';
 
 interface Props {
   title: string;
@@ -92,7 +93,7 @@ const initialSong = songs[Math.floor(Math.random() * songs.length)];
         <span class="bgm-artist" id="bgm-artist">{initialSong.a}</span>
       </p>
       <div class="footer-meta">
-        <p>&copy; {new Date().getFullYear()} kouno.log</p>
+        <p>&copy; {getYearMonthJST(new Date()).year} kouno.log</p>
         <a href="/feed.xml" class="rss-link" aria-label="RSS Feed">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
             <circle cx="6.18" cy="17.82" r="2.18"/>

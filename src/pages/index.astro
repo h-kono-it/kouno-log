@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ShareButtons from '../components/ShareButtons.astro';
 import { CliTerminal } from 'astro-site-shell';
 import { getCollection } from 'astro:content';
+import { formatDateJST, getYearMonthJST } from '../lib/date';
 
 const pageUrl = Astro.url.href;
 
@@ -60,8 +61,7 @@ type MonthMap = Record<number, { count: number; items: typeof archiveContent }>;
 type YearMap = Record<number, MonthMap>;
 
 const archiveByYear = archiveContent.reduce<YearMap>((acc, item) => {
-  const year = item.pubDate.getFullYear();
-  const month = item.pubDate.getMonth() + 1;
+  const { year, month } = getYearMonthJST(item.pubDate);
   if (!acc[year]) acc[year] = {};
   if (!acc[year][month]) acc[year][month] = { count: 0, items: [] };
   acc[year][month].count++;
@@ -111,7 +111,7 @@ const links = [
               {item.title}
             </a>
             <time datetime={item.pubDate.toISOString()}>
-              {item.pubDate.toLocaleDateString('ja-JP')}
+              {formatDateJST(item.pubDate)}
             </time>
           </li>
         ))

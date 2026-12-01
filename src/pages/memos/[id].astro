@@ -4,6 +4,7 @@ import ShareButtons from '../../components/ShareButtons.astro';
 import ArticleContent from '../../components/ArticleContent.astro';
 import OptimizedImg from '../../components/OptimizedImg.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { formatDateJST } from '../../lib/date';
 
 export async function getStaticPaths() {
   const memos = await getCollection('memos');
@@ -43,7 +44,7 @@ const articleSchema = {
       <h1>{memo.data.title}</h1>
       <div class="meta-row">
         <time datetime={memo.data.pubDate.toISOString()}>
-          {memo.data.pubDate.toLocaleDateString('ja-JP')}
+          {formatDateJST(memo.data.pubDate)}
         </time>
         <button id="raw-toggle" class="raw-toggle" aria-pressed="false">Raw</button>
       </div>

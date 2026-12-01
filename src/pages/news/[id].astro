@@ -4,6 +4,7 @@ import ShareButtons from '../../components/ShareButtons.astro';
 import ArticleContent from '../../components/ArticleContent.astro';
 import OptimizedImg from '../../components/OptimizedImg.astro';
 import { getCollection, render } from 'astro:content';
+import { formatDateJST } from '../../lib/date';
 
 export async function getStaticPaths() {
   const news = await getCollection('news');
@@ -23,7 +24,7 @@ const pageUrl = Astro.url.href;
     <header>
       <h1>{item.data.title}</h1>
       <time datetime={item.data.pubDate.toISOString()}>
-        {item.data.pubDate.toLocaleDateString('ja-JP')}
+        {formatDateJST(item.data.pubDate)}
       </time>
     </header>
     <ArticleContent>
