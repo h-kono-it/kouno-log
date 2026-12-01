@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import { formatDateJST } from '../../lib/date';
 
 const external = await getCollection('external');
 const sortedExternal = external.sort(
@@ -40,7 +41,7 @@ const PER_PAGE = 20;
                   {item.data.source}
                 </span>
                 <time datetime={new Date(item.data.pubDate).toISOString()}>
-                  {new Date(item.data.pubDate).toLocaleDateString('ja-JP')}
+                  {formatDateJST(new Date(item.data.pubDate))}
                 </time>
               </div>
               <h3>{item.data.title}</h3>
