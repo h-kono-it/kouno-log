@@ -2,8 +2,10 @@ name: Fetch External Content
 
 on:
   schedule:
-    # 毎日 09:00 JST (00:00 UTC)
-    - cron: '0 0 * * *'
+    # 毎日 06:23 JST (21:23 UTC)
+    # 00:00 UTC は cron が集中して起動が数時間〜半日遅れる（2026-12-02 には起動されなかった）ので、
+    # 毎時0分と混む時間帯を避けた時刻にしている
+    - cron: '23 21 * * *'
   workflow_dispatch: # 手動実行用
 
 jobs:
