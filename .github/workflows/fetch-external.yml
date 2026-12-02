@@ -2,8 +2,10 @@ name: Fetch External Content
 
 on:
   schedule:
-    # 毎日 09:00 JST (00:00 UTC)
-    - cron: '0 0 * * *'
+    # 毎日 06:23 / 18:23 JST (21:23 / 09:23 UTC)
+    # 00:00 UTC は cron が集中して起動が数時間〜半日遅れる（2026-12-02 には起動されなかった）ので、
+    # 毎時0分と混む時間帯を避けた時刻にしている。朝に出した記事を当日中に拾うため1日2回
+    - cron: '23 9,21 * * *'
   workflow_dispatch: # 手動実行用
 
 jobs:
@@ -69,7 +71,8 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          BRANCH="chore/update-external-content-$(date +%Y%m%d)"
+          # 1日2回動くので時刻まで入れる（日付だけだと前の回のPRが残っているときに push が衝突する）
+          BRANCH="chore/update-external-content-$(date -u +%Y%m%d-%H%M)"
           git checkout -b "$BRANCH"
           git commit -m "chore: update external content"
           git push origin "$BRANCH"
