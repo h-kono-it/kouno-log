@@ -37,7 +37,7 @@
     "@astrojs/markdown-satteri": "^0.4.10",
     "@playwright/test": "^1.65.1",
     "github-slugger": "^2.0.0",
-    "oxlint": "^1.94.0",
-    "wrangler": "^4.165.0"
+    "oxlint": "^1.95.0",
+    "wrangler": "^4.168.0"
   }
 }
