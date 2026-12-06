@@ -1,4 +1,20 @@
 {
+  "https://github.com/h-kono-it/book-video-skills": {
+    "title": "GitHub - h-kono-it/book-video-skills",
+    "host": "github.com",
+    "fetchedAt": "2026-12-06T00:16:57.219Z",
+    "description": "Contribute to h-kono-it/book-video-skills development by creating an account on GitHub.",
+    "siteName": "GitHub",
+    "image": "/ogp-cards/0aa76dcb.png"
+  },
+  "https://github.com/h-kono-it/book-video-template": {
+    "title": "GitHub - h-kono-it/book-video-template",
+    "host": "github.com",
+    "fetchedAt": "2026-12-06T00:16:58.273Z",
+    "description": "Contribute to h-kono-it/book-video-template development by creating an account on GitHub.",
+    "siteName": "GitHub",
+    "image": "/ogp-cards/31eb9c21.png"
+  },
   "https://h-kono-it.github.io/java-gc/": {
     "title": "Java GC の基礎",
     "host": "h-kono-it.github.io",
