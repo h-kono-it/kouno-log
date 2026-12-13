@@ -38,6 +38,6 @@
     "@playwright/test": "^1.65.2",
     "github-slugger": "^2.0.0",
     "oxlint": "^1.96.0",
-    "wrangler": "^4.170.0"
+    "wrangler": "^4.171.0"
   }
 }
