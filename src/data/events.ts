@@ -9,7 +9,7 @@ export interface Event {
 }
 
 export const events: Event[] = [
-  { name: 'TechTAMA 2026 Conference', date: '2026-12-13', role: '登壇', url: 'https://tamadev.jp/events/20261213/' },
+  { name: 'TechTAMA 2026 Conference', date: '2026-12-13', role: '登壇', url: 'https://tamadev.jp/events/20261213/', slideUrl: 'https://www.docswell.com/s/hk_it7/KX2RWM-2026-12-12-techtama' },
   { name: '技術書典21 オフライン', date: '2026-11-23', role: 'サークル参加', url: 'https://techbookfest.org/event/tbf21' },
   { name: 'JAWS-UG千葉支部 x 東葛.dev コラボLT大会', date: '2026-11-15', role: '主催', url: 'https://jawsug-chiba.connpass.com/event/406553/' },
   { name: 'KomeKaigi 2026', date: '2026-10-31', role: '登壇', url: 'https://komekaigi.dev/' },
