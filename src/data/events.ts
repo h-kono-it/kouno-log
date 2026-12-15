@@ -9,6 +9,8 @@ export interface Event {
 }
 
 export const events: Event[] = [
+  { name: '東葛.dev in 柏 登壇応援交流会【第15回】', date: '2027-01-23', role: '主催', url: 'https://toukatsu.connpass.com/event/414707/' },
+  { name: '東葛.dev in 柏 年末交流会【第14回】', date: '2026-12-26', role: '主催', url: 'https://toukatsu.connpass.com/event/414702/' },
   { name: 'TechTAMA 2026 Conference', date: '2026-12-13', role: '登壇', url: 'https://tamadev.jp/events/20261213/', slideUrl: 'https://www.docswell.com/s/hk_it7/KX2RWM-2026-12-12-techtama' },
   { name: '技術書典21 オフライン', date: '2026-11-23', role: 'サークル参加', url: 'https://techbookfest.org/event/tbf21' },
   { name: 'JAWS-UG千葉支部 x 東葛.dev コラボLT大会', date: '2026-11-15', role: '主催', url: 'https://jawsug-chiba.connpass.com/event/406553/' },
